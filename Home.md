@@ -60,3 +60,4 @@ The terminal gave me no errors and I saw the output.css was successfully created
 When I looked at the files in my explorer we can see that we file had been reduced with 2kb, which is amazing cause this is the same css code.
 reducefile.png
 
+# Minify Our Javascript
