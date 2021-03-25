@@ -61,3 +61,72 @@ When I looked at the files in my explorer we can see that we file had been reduc
 reducefile.png
 
 # Minify Our Javascript
+
+First we wanna install the Uglify-js package with NPM
+```
+npm install uglify-js
+```
+
+Now we have uglify-js as a dependency in our package-json file.  
+I opened my code editor and made a new javascript file and named it 'uglifyjs.js' and inserted this code:
+```
+//get a reference to the file system module
+var fs = require('fs');
+
+//get a reference to the uglify-js module
+var UglifyJS = require('uglify-js');
+
+//get a reference to the minified version of file-1.js
+var result = UglifyJS.minify('script.js')
+
+fs.writeFile("output.min.js", result.code, function(err) {
+    if(err) {
+        console.log(err);
+    } else {
+        console.log("File was successfully saved.");
+    }
+});
+```
+Nothing happens if you keep it like that, so we will run this in our terminal
+```
+node uglify.js
+```
+The terminal returns the following
+```
+script.js;
+File was successfully saved.
+
+```
+A new file has appeared in our code editor, with the name `output.min.js`, 
+when I opened this file I saw that it only contained one line that said `script.js;`.    
+This was not what I wanted to see, so I knew that something was wrong.   
+I did some research and unraveled the solution. I went back to the uglify,js file and changed the code to the following:
+```
+//get a reference to the file system module
+var fs = require('fs');
+
+//get a reference to the uglify-js module
+var UglifyJS = require('uglify-js');
+
+//get a reference to the minified version of file-1.js
+var result = UglifyJS.minify(fs.readFileSync('script.js', 'utf8'))
+
+fs.writeFile("output.min.js", result.code, function(err) {
+    if(err) {
+        console.log(err);
+    } else {
+        console.log("File was successfully saved.");
+    }
+});
+```
+`var result = UglifyJS.minify(fs.readFileSync('script.js', 'utf8'))`  
+The `fs.readFileSync` makes it refer to the actual code inside and not the path,   
+which fixes the problem. We run `node uglify.js` again and get the following in return:
+```
+File was successfully saved.
+```
+
+When we open the output.min.js file we have a minified javascript file of the script.js file! 🥳
+
+
+
